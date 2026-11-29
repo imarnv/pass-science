@@ -1,6 +1,6 @@
 # Three solvers, one thermal problem: a cube and a finned heat sink
 
-*Assignment extension, second round · Arnav Mehta · Reg. no. RA2311056010137 · 29 November 2026*
+*Arnav Mehta · Reg. no. RA2311056010137*
 
 > **In one paragraph.** I solved the same steady 3-D thermal problem with three solvers I wrote in C++:
 > a **direct** solver (Cholesky factorisation), a **stationary iterative** solver (SOR) and a
