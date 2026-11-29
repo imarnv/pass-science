@@ -29,3 +29,7 @@ heatsink h=0.8 mm  n=29000
    PCG + IC(0)                        it=   169 t= 0.0982221 s  
    PCG + Jacobi                       it=   369 t= 0.0893722 s  
 heatsink h=0.4 mm  n=232000
+   Direct (RCM + envelope Cholesky)   it=     0 t=   196.146 s  bandwidth 1958
+   SOR                                it=  4115 t=   10.2962 s  omega=1.995
+   PCG + IC(0)                        it=   349 t=   1.97695 s  
+   PCG + Jacobi                       it=   769 t=   1.85482 s  
