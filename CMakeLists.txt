@@ -40,6 +40,8 @@ string(STRIP "${WB_REPORTED_FLAGS}" WB_REPORTED_FLAGS)
 # ---------------------------------------------------------------------------
 add_library(wb_core STATIC
     src/core/fea/thermal_rod.cpp
+    src/core/thermal3d/voxel_model.cpp
+    src/core/thermal3d/solvers.cpp
     src/core/io/stl_parser.cpp
     src/core/io/nodal_csv_parser.cpp
     src/core/io/text_utils.cpp
@@ -124,6 +126,12 @@ if(WB_BUILD_TOOLS)
     target_include_directories(wb_cli PRIVATE src)
     target_link_libraries(wb_cli PRIVATE wb_core ${WB_STATIC_LINK_FLAGS})
     target_compile_options(wb_cli PRIVATE ${WB_WARNINGS})
+
+    # Solver comparison study (assignment extension): direct vs SOR vs PCG.
+    add_executable(solver_study src/tools/solver_study.cpp)
+    target_include_directories(solver_study PRIVATE src)
+    target_link_libraries(solver_study PRIVATE wb_core ${WB_STATIC_LINK_FLAGS})
+    target_compile_options(solver_study PRIVATE ${WB_WARNINGS})
 endif()
 
 # ---------------------------------------------------------------------------
@@ -134,6 +142,7 @@ if(WB_BUILD_TESTS)
     add_executable(wb_tests
         tests/test_main.cpp
         tests/test_fea.cpp
+        tests/test_thermal3d.cpp
         tests/test_parsers.cpp
         tests/test_parallel.cpp
         tests/test_hardware.cpp
