@@ -46,3 +46,10 @@ Facts from the development history that you can verify and cite:
 - Windows build executed under Wine; full UI walkthrough captured from `Launch.exe`.
 - Backpropagation derived by hand (`docs/handwritten/`), and every value matched against `results/backprop_gradients.csv`.
 - No physical Windows PC was available. `Launch.exe` was verified under Wine only, and this is disclosed in the README limitations.
+
+## Round 2: solver comparison (29 Nov 2026)
+
+- **Prompt:** the extension brief (three solvers on the same thermal problem, a more complex geometry allowed, a single PDF report without code).
+- **Output:** `src/core/thermal3d/` (voxel finite-volume model; direct RCM + envelope Cholesky, SOR, PCG with IC(0)/Jacobi), `src/tools/solver_study.cpp`, 5 new unit tests, the plotting and PDF scripts, the report draft.
+- **Incorrect first choice caught:** the textbook SOR factor ω = 1.8–1.9 left SOR far from converged on the heat sink. An ω sweep showed the optimum at 1.975–1.998 (nearly singular system, Biot number ~ 4e-4), and the study was re-run with the tuned values.
+- **Verified by:** a hand-calculated 2-cell network, the energy balance (15 W in = 15 W out to 1e-8 %), agreement of all three solvers to < 1e-6 K, and every number in the report cross-checked against `results/solver_study/*.csv`.

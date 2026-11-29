@@ -1,0 +1,6 @@
+object,h_mm,unknowns,solver,converged,outer_iterations,inner_iterations,total_s,Tmax_C,Tmax_without_radiation_C,heat_out_W,max_diff_vs_direct_K
+heatsink,0.8,29000,Direct,1,7,0,7.50189,74.5546,112.787,8,0
+heatsink,0.8,29000,SOR,1,7,28625,7.82594,74.5546,112.787,8,1.83734e-07
+heatsink,0.8,29000,PCG,1,7,880,0.544955,74.5546,112.787,8,1.92636e-08
+heatsink,0.4,232000,SOR,1,7,61635,155.674,74.469,112.701,8,0
+heatsink,0.4,232000,PCG,1,7,1724,9.22152,74.469,112.701,8,1.97861e-07

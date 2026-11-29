@@ -55,7 +55,7 @@ def load_field(name):
     return T, h
 
 
-def surface_render(ax, T, h, vmin, vmax, cmap="inferno", stride=1):
+def surface_render(ax, T, h, vmin, vmax, cmap="inferno", stride=1, shade=False):
     """Draws every exposed voxel face, coloured by its cell temperature."""
     if stride > 1:
         T = T[::stride, ::stride, ::stride]
@@ -84,16 +84,22 @@ def surface_render(ax, T, h, vmin, vmax, cmap="inferno", stride=1):
                 z = z0 + h
                 q = [(x0, y0, z), (x0 + h, y0, z), (x0 + h, y0 + h, z), (x0, y0 + h, z)]
             polys.append(q)
-            vals.append(T[i, j, k])
+            vals.append({0: 0.62, 1: 0.78, 2: 0.92}[axis] if shade else T[i, j, k])
     cm = plt.get_cmap(cmap)
     norm = plt.Normalize(vmin, vmax)
-    pc = Poly3DCollection(polys, facecolors=cm(norm(np.array(vals))), edgecolors="none", linewidths=0)
+    if shade:
+        fc = [(0.55 * v, 0.62 * v, 0.72 * v + 0.1, 1.0) for v in vals]
+    else:
+        fc = cm(norm(np.array(vals)))
+    pc = Poly3DCollection(polys, facecolors=fc, edgecolors="none", linewidths=0)
     ax.add_collection3d(pc)
     ax.set_xlim(0, nx * h); ax.set_ylim(0, ny * h); ax.set_zlim(0, nz * h)
     ax.set_box_aspect((nx, ny, nz))
     ax.set_xlabel("x [mm]"); ax.set_ylabel("y [mm]"); ax.set_zlabel("z [mm]")
-    ax.view_init(elev=24, azim=-58)
+    ax.view_init(elev=28, azim=-62)
     ax.grid(False)
+    ax.tick_params(labelsize=7, pad=0)
+    ax.zaxis.set_major_locator(plt.MaxNLocator(3))
     return plt.cm.ScalarMappable(norm=norm, cmap=cm)
 
 
@@ -103,8 +109,8 @@ def field_figure(fname, title, outname, stride=1):
     fig = plt.figure(figsize=(10, 4.2))
     ax = fig.add_subplot(1, 2, 1, projection="3d")
     sm = surface_render(ax, T, h, vmin, vmax, stride=stride)
-    ax.set_title(title + " - surface temperature")
-    fig.colorbar(sm, ax=ax, shrink=0.65, label="T [°C]")
+    ax.set_title(title + "\nsurface temperature", fontsize=9)
+    fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.12, label="T [°C]")
     ax2 = fig.add_subplot(1, 2, 2)
     j = T.shape[1] // 2
     sl = T[:, j, :].T
@@ -125,20 +131,24 @@ field_figure("field_heatsink_radiation.csv", "Heat sink, still air + radiation (
              "fig_heatsink_radiation.png")
 
 # ---------------------------------------------------------------- geometry sketch
-fig = plt.figure(figsize=(10, 4))
-for n, (fname, title) in enumerate([("field_cube_linear.csv", "Object 1: 20 mm cube"),
-                                    ("field_heatsink_linear.csv", "Object 2: 7-fin heat sink")]):
+fig = plt.figure(figsize=(11, 3.9))
+for n, (fname, title) in enumerate([("field_cube_linear.csv", "Object 1: 20 mm aluminium cube"),
+                                    ("field_heatsink_linear.csv", "Object 2: 7-fin aluminium heat sink")]):
     T, h = load_field(fname)
-    ax = fig.add_subplot(1, 2, n + 1, projection="3d")
-    G = np.where(np.isnan(T), np.nan, 0.0)
-    surface_render(ax, G, h, -1, 1, cmap="Greys", stride=2 if n == 0 else 1)
-    # chip footprint outline on the bottom face
-    nx = T.shape[0] * h
-    c, s = nx / 2, 6
-    ax.plot([c - s, c + s, c + s, c - s, c - s], [c - s, c - s, c + s, c + s, c - s], [0] * 5, color="#d62828", lw=2)
-    ax.set_title(title)
-fig.text(0.5, 0.02, "Red square: 12 × 12 mm heat source (chip) on the bottom face. Rest of the bottom: insulated. "
-         "All other surfaces: convection to 25 °C air.", ha="center", fontsize=8)
+    ax = fig.add_subplot(1, 3, n + 1, projection="3d")
+    surface_render(ax, T, h, 0, 1, stride=4 if n == 0 else 2, shade=True)
+    ax.set_title(title, fontsize=9)
+ax = fig.add_subplot(1, 3, 3)
+ax.add_patch(plt.Rectangle((0, 0), 40, 40, fc="#c9d3df", ec="#5a6b80"))
+ax.add_patch(plt.Rectangle((14, 14), 12, 12, fc="#d62828", ec="none"))
+ax.text(20, 20, "chip\n15 W", color="white", ha="center", va="center", fontsize=8, weight="bold")
+ax.text(20, 4, "insulated (on the PCB)", ha="center", fontsize=7.5, color="#333")
+ax.set_xlim(-2, 42); ax.set_ylim(-2, 42); ax.set_aspect("equal"); ax.grid(False)
+ax.set_xlabel("x [mm]"); ax.set_ylabel("y [mm]")
+ax.set_title("Bottom face (both objects): heat input", fontsize=9)
+fig.text(0.5, -0.02, "Every other surface loses heat by convection to 25 °C air (h = 50 W/m²K). "
+         "Cube: the chip is the same 12 × 12 mm square, centred on its 20 × 20 mm bottom face.",
+         ha="center", fontsize=8)
 save(fig, "fig_geometry.png")
 
 # ---------------------------------------------------------------- linear runs
@@ -160,7 +170,7 @@ for ax, obj in zip(axs, ["cube", "heatsink"]):
     ax.set_xlabel("unknowns (solid cells)")
 axs[0].set_ylabel("wall time to 1e-8 residual [s]")
 axs[0].legend(loc="upper left")
-fig.text(0.5, -0.02, "× = SOR stopped at the time limit before converging; missing Direct points = factor too large for memory.",
+fig.text(0.5, -0.07, "× = SOR stopped at the time limit before converging; missing Direct points = factor too large for memory.",
          ha="center", fontsize=8)
 save(fig, "fig_time_vs_size.png")
 

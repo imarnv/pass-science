@@ -33,3 +33,18 @@ heatsink h=0.4 mm  n=232000
    SOR                                it=  4115 t=   10.2962 s  omega=1.995
    PCG + IC(0)                        it=   349 t=   1.97695 s  
    PCG + Jacobi                       it=   769 t=   1.85482 s  
+heatsink h=0.2 mm  n=1856000
+   Direct (RCM + envelope Cholesky)   it=     0 t=  0.358847 s  skipped: factor would need 81467 MB
+   SOR                                it=  9805 t=   300.092 s  stopped at time limit; omega=1.998
+   PCG + IC(0)                        it=   703 t=   46.4366 s  
+   PCG + Jacobi                       it=  1572 t=   48.6378 s  
+omega sweep h=1.6 done
+omega sweep h=0.8 done
+omega sweep h=0.4 done
+nonlinear h=0.8 Direct outer=7 inner=0 t=7.50189
+nonlinear h=0.8 SOR outer=7 inner=28625 t=7.82594
+nonlinear h=0.8 PCG outer=7 inner=880 t=0.544955
+nonlinear h=0.4 SOR outer=7 inner=61635 t=155.674
+nonlinear h=0.4 PCG outer=7 inner=1724 t=9.22152
+multi-rhs done
+wrote "results/solver_study"

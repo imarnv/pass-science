@@ -16,12 +16,13 @@ const css = `
   body { font: 9.8pt/1.45 "Georgia", "Times New Roman", serif; color: #1d1d1f; }
   h1 { font: 600 17pt/1.2 "Helvetica Neue", Arial, sans-serif; margin: 0 0 4pt; }
   h2 { font: 600 12.5pt/1.3 "Helvetica Neue", Arial, sans-serif; margin: 14pt 0 5pt; padding-top: 6pt; border-top: 1px solid #ccc; }
+  h2, h3 { page-break-after: avoid; break-after: avoid; }
   h3 { font: 600 10.5pt/1.3 "Helvetica Neue", Arial, sans-serif; margin: 10pt 0 4pt; }
   p { margin: 0 0 6pt; text-align: justify; } ul, ol { margin: 0 0 6pt; padding-left: 16pt; } li { margin: 1.5pt 0; }
   table { border-collapse: collapse; margin: 5pt 0 8pt; font: 8.4pt/1.35 "Helvetica Neue", Arial, sans-serif; width: 100%; page-break-inside: avoid; }
   th, td { border-bottom: 1px solid #e2e2e6; padding: 2.5pt 4pt; text-align: left; vertical-align: top; }
   th { color: #555; font-weight: 600; border-bottom-color: #bbb; }
-  img { max-width: 100%; display: block; margin: 6pt auto 2pt; }
+  img { max-width: 100%; max-height: 78mm; display: block; margin: 6pt auto 2pt; }
   p:has(> img) { page-break-inside: avoid; text-align: center; }
   em { color: #444; }
   .caption, p > em:only-child { font-size: 8.4pt; color: #555; display: block; text-align: center; margin-bottom: 8pt; }
@@ -33,8 +34,11 @@ const css = `
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  const html = `<!doctype html><meta charset="utf-8"><base href="file://${dir}/"><style>${css}</style>${body}`;
-  await page.setContent(html, { waitUntil: "load" });
+  const html = `<!doctype html><meta charset="utf-8"><style>${css}</style>${body}`;
+  const tmp = path.join(dir, ".render.html");
+  require("fs").writeFileSync(tmp, html);
+  await page.goto("file://" + tmp, { waitUntil: "load" });
+  require("fs").unlinkSync(tmp);
   await page.pdf({
     path: out, format: "A4", printBackground: true, displayHeaderFooter: true,
     headerTemplate: "<span></span>",
