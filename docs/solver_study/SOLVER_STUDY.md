@@ -27,6 +27,8 @@ to a real 3-D model, kept everything in C++ as before, and set up two objects:
 ![Geometry](figures/fig_geometry.png)
 *Figure 1. The two objects. Grey: exposed surfaces (convection to air). Red square: the 12 × 12 mm heat source on the bottom face.*
 
+<div class="pb"></div>
+
 ## 2. The thermal problem
 
 Both objects get exactly the same loading, so that only the geometry differs:
@@ -274,6 +276,8 @@ This matches what commercial codes do. ANSYS Mechanical, for example, offers bot
 iterative solver, and recommends the iterative one for large, bulky 3-D models. My results show
 the same crossover. The main difference is that a supernodal direct solver with nested-dissection ordering would
 move the crossover to larger models than my envelope solver can reach.
+
+<div class="pb"></div>
 
 ## 10. Limitations and what I would do next
 
