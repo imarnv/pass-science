@@ -1,0 +1,6 @@
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
+logical_cores: 4
+ram_gb: 16.8687
+compiler: GCC 13.3.0
+build: Release -O3 -DNDEBUG
+threads_used: 1

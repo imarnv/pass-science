@@ -1,0 +1,31 @@
+cube h=2 mm  n=1000
+   Direct (RCM + envelope Cholesky)   it=     0 t=0.00103053 s  bandwidth 80
+   SOR                                it=  2235 t= 0.0202797 s  omega=1.975
+   PCG + IC(0)                        it=    30 t=0.000455096 s  
+   PCG + Jacobi                       it=    56 t=0.000325545 s  
+cube h=1 mm  n=8000
+   Direct (RCM + envelope Cholesky)   it=     0 t=  0.110255 s  bandwidth 310
+   SOR                                it=  3210 t=  0.209413 s  omega=1.990
+   PCG + IC(0)                        it=    61 t=0.00647044 s  
+   PCG + Jacobi                       it=   123 t=0.00484914 s  
+cube h=0.5 mm  n=64000
+   Direct (RCM + envelope Cholesky)   it=     0 t=   22.5186 s  bandwidth 1220
+   SOR                                it=  6655 t=    5.9419 s  omega=1.995
+   PCG + IC(0)                        it=   120 t=   0.14338 s  
+   PCG + Jacobi                       it=   254 t=  0.111745 s  
+cube h=0.25 mm  n=512000
+   Direct (RCM + envelope Cholesky)   it=     0 t= 0.0540396 s  skipped: factor would need 14492 MB
+   SOR                                it= 10360 t=   76.7472 s  omega=1.998
+   PCG + IC(0)                        it=   238 t=   3.47796 s  
+   PCG + Jacobi                       it=   515 t=   2.87666 s  
+heatsink h=1.6 mm  n=3625
+   Direct (RCM + envelope Cholesky)   it=     0 t=0.00809424 s  bandwidth 124
+   SOR                                it=   795 t= 0.0207422 s  omega=1.975
+   PCG + IC(0)                        it=    78 t=0.00383513 s  
+   PCG + Jacobi                       it=   172 t=0.00378234 s  
+heatsink h=0.8 mm  n=29000
+   Direct (RCM + envelope Cholesky)   it=     0 t=   1.18618 s  bandwidth 492
+   SOR                                it=  1980 t=  0.518348 s  omega=1.990
+   PCG + IC(0)                        it=   169 t= 0.0982221 s  
+   PCG + Jacobi                       it=   369 t= 0.0893722 s  
+heatsink h=0.4 mm  n=232000
